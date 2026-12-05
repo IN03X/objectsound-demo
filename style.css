@@ -101,11 +101,6 @@ h3 { font-size: 16px; margin-bottom: 3px; }
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
 th, td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); }
 th { color: var(--muted); font-weight: 650; font-size: 13px; }
-.paper { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; align-items: start; }
-.paper p { color: var(--muted); font-size: 15px; margin-top: 9px; line-height: 1.5; }
-.paper figure { background: white; border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
-.paper img { width: 100%; height: auto; display: block; }
-.paper a { display: inline-block; margin-top: 12px; }
 footer { margin-top: 34px; padding: 16px 0; color: var(--muted); border-top: 1px solid var(--line); font-size: 13px; }
 @media (max-width: 850px) {
   :root { --side: 12px; --panel-top: 66px; --panel-width: min(230px, calc(50% - 16px)); }
@@ -123,6 +118,5 @@ footer { margin-top: 34px; padding: 16px 0; color: var(--muted); border-top: 1px
   .audio-mode span { min-height: 22px; }
   #chart { height: 100px; }
   .legend { bottom: 11px; }
-  .paper { grid-template-columns: 1fr; }
   .lower, footer { width: calc(100% - 28px); }
 }
