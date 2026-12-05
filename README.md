@@ -2,7 +2,7 @@
 
 Explore measured magnitude changes across incident and receiver directions for 10 object configurations.
 
-- 3D Explorer: [Open the online preview](https://in03x.github.io/objectsound-demo/?v=20261206-coverage)
+- 3D Explorer: [Open the online preview](https://in03x.github.io/objectsound-demo/)
 - Hugging Face: [ObjectSound dataset (private review)](https://huggingface.co/datasets/IN03X/ObjectSound)
 
 ## License
