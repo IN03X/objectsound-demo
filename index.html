@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ObjectSound · Response Explorer</title>
+  <link rel="stylesheet" href="style.css?v=9">
+  <script type="module" src="explorer.mjs?v=10"></script>
+</head>
+<body>
+  <main id="top">
+    <section id="explorer" class="world" aria-labelledby="title">
+      <canvas id="panorama" tabindex="0" aria-label="Drag the loudspeaker to select a measured incident direction. Drag the scene to orbit. Hold WASD or the arrow keys to move the camera. Press Home to reset the view. Click a receiver to display its response."></canvas>
+      <header class="toolbar">
+        <h1 id="title"><button id="immersive" type="button" aria-pressed="false" title="Expand scene">ObjectSound <span aria-hidden="true">⛶</span></button></h1>
+        <button id="display-panels" type="button" aria-label="Hide left panels" aria-expanded="true" aria-controls="left-panels" aria-keyshortcuts="H"><span class="panels-icon" aria-hidden="true"></span></button>
+      </header>
+
+      <div id="left-panels" class="left-panels">
+        <aside class="panel" aria-labelledby="settings-title">
+          <div class="panel-heading"><h2 id="settings-title">Set</h2></div>
+          <label>Object <select id="config" aria-label="Object configuration"></select></label>
+          <label>Band <select id="band" aria-label="Color by frequency"><option value="250">250 Hz</option><option value="1000">1 kHz</option><option value="2000">2 kHz</option><option value="4000" selected>4 kHz</option><option value="8000">8 kHz</option><option value="16000">16 kHz</option></select></label>
+        </aside>
+
+        <aside class="panel" aria-labelledby="incident-title">
+          <div class="panel-heading"><h2 id="incident-title"><i class="direction-dot incident-dot" aria-hidden="true"></i>Incident</h2></div>
+          <div class="angle-controls">
+            <label>Azimuth <select id="az" aria-label="Incident azimuth"></select></label>
+            <label>Elevation <select id="el" aria-label="Incident elevation"></select></label>
+          </div>
+        </aside>
+
+        <aside class="panel" aria-labelledby="receiver-title">
+          <div class="panel-heading"><h2 id="receiver-title"><i class="direction-dot receiver-dot" aria-hidden="true"></i>Receiver</h2></div>
+          <div class="angle-controls">
+            <label>Azimuth <select id="receiver-az" aria-label="Receiver azimuth" disabled></select></label>
+            <label>Elevation <select id="receiver-el" aria-label="Receiver elevation" disabled></select></label>
+          </div>
+        </aside>
+      </div>
+
+      <aside id="response-panel" class="detail panel" aria-labelledby="detail-title">
+        <div class="panel-heading"><h2 id="detail-title">Response</h2><span id="receiver-badge" class="badge">ΔM</span></div>
+        <canvas id="chart" aria-label="Measured response in decibels by frequency"></canvas>
+        <div class="audio-panel">
+          <div class="clip-control">
+            <label>Audio <select id="audio-sample"><option value="piano-short.mp3">Piano</option><option value="cello-short.mp3">Cello</option></select></label>
+            <button id="browse-audio" type="button" aria-label="Choose local audio file">File…</button>
+          </div>
+          <input id="audio-file" type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.flac,.ogg,.opus" hidden>
+          <div class="audio-controls">
+            <button id="playback" type="button" aria-label="Play audio" data-playing="false" disabled><span aria-hidden="true"></span></button>
+            <div id="audio-mode" class="audio-mode" role="radiogroup" aria-label="Audio mode">
+              <label><input id="audio-original" class="sr-only" type="radio" name="audio-mode" value="0"><span>Original</span></label>
+              <label><input id="audio-filtered" class="sr-only" type="radio" name="audio-mode" value="1" checked><span>Filtered</span></label>
+            </div>
+          </div>
+          <p id="playback-error" class="readout error" role="status" hidden></p>
+        </div>
+        <p id="readout" class="readout" role="status" aria-live="polite">Loading measurements…</p>
+      </aside>
+
+      <div class="legend" aria-label="Response scale from minus 6 to plus 6 decibels">
+        <span>−6</span><i class="scale"></i><span>+6 dB</span><span id="band-label" class="sr-only"></span>
+      </div>
+    </section>
+
+    <section id="coverage" class="lower" aria-labelledby="coverage-title">
+      <h2 id="coverage-title">Measurement coverage</h2>
+      <div class="table-wrap"><table><thead><tr><th>Object configuration</th><th>Loudspeaker distance</th><th>Incident directions</th><th>Accepted records</th><th>Completion pairs</th></tr></thead><tbody id="coverage-rows"></tbody></table></div>
+    </section>
+
+    <section id="paper" class="lower paper" aria-labelledby="paper-title">
+      <div><h2 id="paper-title">Directional responses in the paper</h2><p>Four measured examples from Figure 2. Red indicates enhancement and blue indicates attenuation.</p></div>
+      <figure><img src="assets/figure-2.png" loading="lazy" alt="Figure 2, four object response patterns with a shared enhancement and attenuation scale"></figure>
+    </section>
+  </main>
+  <footer>ObjectSound · <a href="credits.html">Audio and font credits</a></footer>
+</body>
+</html>
